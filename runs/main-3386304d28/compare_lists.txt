@@ -1,0 +1,6 @@
+main BENEFITS: 78 programs
+branch spm_unit_benefits.yaml 0000-01-01: 78 programs, same programs in the same order
+main appends: [('p.gov.contrib.ubi_center.flat_tax.deduct_ptc', 'assigned_aca_ptc'), ('not p.gov.hud.abolition', 'spm_unit_capped_housing_subsidy')]
+branch appends: [('p.gov.contrib.ubi_center.flat_tax.deduct_ptc', 'assigned_aca_ptc'), ('not p.gov.hud.abolition', 'spm_unit_capped_housing_subsidy')]
+household_benefits.yaml: 2 dated values, equal on both trees
+PASS

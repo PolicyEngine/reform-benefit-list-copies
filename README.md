@@ -11,12 +11,21 @@ Each run computes one policy for one year on the Populace file at `hf://datasets
 
 Twelve runs cover current law and the four reforms in 2027, and the End Child Poverty Act in 2024. `runs/render_final.txt` holds the impact tables and the 106 checks that `render_reform_lists.py` runs on them, and every check passes.
 
+Ten more runs, in `runs/main-3386304d28/`, cover current law and the four reforms in 2026 on the same Populace file:
+
+- before: main at `3386304d28`;
+- after: `2949b76cd6`, the PR's branch with that main merged in.
+
+The PR changed again before it merged, so these are not runs of the merged code. The folder also holds the comparison of the program lists, the made-up test households and the results of the deliberate-break checks. In `mutate_guard.txt`, 7 of 17 cases came out as expected: the tests missed nine of the breaks and failed on one harmless control.
+
 ## Files
 
 | Path | Contents |
 |---|---|
 | `scripts/reform_lists.py` | Runs one policy and year and writes national, state and program totals to `runs/<policy>_<side>.json`. |
 | `scripts/run_all.sh` | Runs all twelve. |
+| `scripts/run_2026.sh` | Runs the ten 2026 runs in `runs/main-3386304d28/`. |
+| `scripts/mutate_guard.py`, `scripts/mutate_reforms.py` | Run the PR's tests against deliberately broken reforms. Output in `runs/main-3386304d28/`. |
 | `scripts/render_reform_lists.py`, `scripts/copy_gaps.py` | Build the impact tables and their checks from the run files. |
 | `scripts/fill_pr_body.py`, `pr_body/` | Fill the PR description from its template, the CI figures in `fills.json` and the rendered tables. |
 | `scripts/fix_probe.py`, `scripts/ecpa_child_detail.py` | Rerun both End Child Poverty Act versions on the 19 states where the change moves SPM benefits, and count who leaves poverty. Output in `runs/ecpa_probe/` and `runs/edaa_probe/`. |

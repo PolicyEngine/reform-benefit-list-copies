@@ -1,0 +1,20 @@
+# mutate_guard.py at b5d74d31cc (2026-11-11T20:47:31Z)
+ok   REFORMS forgets tx_rebate: exit 1 ['1 failed, 44 passed in 8.49s']
+ok   new reform updates the SPM list directly: exit 1 ['1 failed, 44 passed in 5.55s']
+ok   new reform reaches household_state_benefits through an alias: exit 1 ['1 failed, 44 passed in 8.65s']
+ok   new reform reaches a list by string path: exit 1 ['1 failed, 44 passed in 9.32s']
+ok   new reform copies household_state_benefits: exit 1 ['1 failed, 26 passed in 3.52s']
+ok   new reform copies household_health_benefits: exit 1 ['1 failed, 26 passed in 6.39s']
+ok   new reform reaches the SPM list through getattr: exit 1 ['1 failed, 44 passed in 4.43s']
+ok   new reform reaches a list by relative get_child: exit 1 ['1 failed, 44 passed in 3.48s']
+ok   new reform reaches a list through children: exit 1 ['1 failed, 44 passed in 3.20s']
+ok   new reform loops over list names: exit 1 ['1 failed, 44 passed in 2.36s']
+ok   new reform neutralizes household_state_benefits: exit 1 ['1 failed, 44 passed in 3.98s']
+ok   new reform empties the state property tax refund list: exit 1 ['1 failed, 44 passed in 4.38s']
+ok   new reform empties the child care subsidy program list: exit 1 ['1 failed, 44 passed in 3.88s']
+ok   new reform copies state_property_tax_refunds: exit 1 ['1 failed, 26 passed in 2.53s']
+ok   new reform reads totals by variable name: exit 1 ['1 failed, 44 passed in 3.47s']
+ok   control: a docstring and a variable's own text name lists: exit 0 ['47 passed in 5.00s']
+ok   control: no change: exit 0 ['47 passed in 3.17s']
+17 of 17 as expected
+exit 0
