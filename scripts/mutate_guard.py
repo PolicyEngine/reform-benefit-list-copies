@@ -87,14 +87,100 @@ MUTANTS = {
         ),
         True,
     ),
-    "control: reads totals by variable name, docstring names a list": (
+    # Routes a reviewer found the first scan missed (2026-11-11).
+    "new reform reaches the SPM list through getattr": (
         lambda: write(
             NEW,
-            '"""Reads gov.household.spm_unit_benefits only as a variable."""\n'
+            "def modify_parameters(parameters):\n"
+            "    getattr(parameters.gov.household, 'spm_unit_benefits').update(\n"
+            "        start='2024-01-01', value=['snap']\n"
+            "    )\n",
+        ),
+        True,
+    ),
+    "new reform reaches a list by relative get_child": (
+        lambda: write(
+            NEW,
+            "def modify_parameters(parameters):\n"
+            "    return parameters.gov.household.get_child('household_benefits')\n",
+        ),
+        True,
+    ),
+    "new reform reaches a list through children": (
+        lambda: write(
+            NEW,
+            "def modify_parameters(parameters):\n"
+            "    return parameters.gov.household.children['household_head_start_benefits']\n",
+        ),
+        True,
+    ),
+    "new reform loops over list names": (
+        lambda: write(
+            NEW,
+            "def modify_parameters(parameters):\n"
+            "    for name in ('household_benefits', 'spm_unit_benefits'):\n"
+            "        getattr(parameters.gov.household, name).update(\n"
+            "            start='2024-01-01', value=[]\n"
+            "        )\n",
+        ),
+        True,
+    ),
+    "new reform neutralizes household_state_benefits": (
+        lambda: write(
+            NEW,
+            "class reform(Reform):\n"
+            "    def apply(self):\n"
+            "        self.neutralize_variable('household_state_benefits')\n",
+        ),
+        True,
+    ),
+    "new reform empties the state property tax refund list": (
+        lambda: write(
+            NEW,
+            "def modify_parameters(parameters):\n"
+            "    parameters.gov.states.household.state_property_tax_refunds.update(\n"
+            "        start='2024-01-01', value=[]\n"
+            "    )\n",
+        ),
+        True,
+    ),
+    "new reform empties the child care subsidy program list": (
+        lambda: write(
+            NEW,
+            "def modify_parameters(parameters):\n"
+            "    parameters.gov.hhs.ccdf.child_care_subsidy_programs.update(\n"
+            "        start='2024-01-01', value=[]\n"
+            "    )\n",
+        ),
+        True,
+    ),
+    "new reform copies state_property_tax_refunds": (
+        lambda: write(
+            NEW,
+            "def create():\n"
+            "    class state_property_tax_refunds(Variable):\n"
+            "        adds = []\n",
+        ),
+        True,
+    ),
+    "new reform reads totals by variable name": (
+        lambda: write(
+            NEW,
             "def formula(spm_unit, period, parameters):\n"
             "    return spm_unit('spm_unit_benefits', period) + spm_unit(\n"
             "        'household_benefits', period\n"
             "    )\n",
+        ),
+        True,
+    ),
+    "control: a docstring and a variable's own text name lists": (
+        lambda: write(
+            NEW,
+            '"""Mentions gov.household.spm_unit_benefits in a docstring."""\n'
+            "class new_benefit(Variable):\n"
+            "    label = 'household_benefits'\n"
+            "    documentation = 'Counted in gov.household.spm_unit_benefits.'\n"
+            "    # parameters.gov.household.household_benefits.update(value=[])\n",
         ),
         False,
     ),
