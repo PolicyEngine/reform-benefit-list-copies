@@ -18,15 +18,18 @@ Ten more runs, in `runs/main-3386304d28/`, cover current law and the four reform
 
 The PR changed again before it merged, so these are not runs of the merged code.
 
-**How to read the 2026 results.** They measure what one code change does. Don't quote their levels, such as poverty rates or program totals, as estimates of today's policy.
+**How to read the results.** All the runs here, for every year, measure what one code change does. Don't quote their levels, such as poverty rates, incomes or program totals, as estimates of a policy.
+
+Two things to know about the 2026 runs:
 
 - The Texas rebate pays nothing in 2026. Its before and after runs differ only because the change restores 19 state supplements ($3.09 billion) that the reform's copy had left out.
-- Under the End Child Poverty Act and the BOOST Act, the whole change in `household_benefits` is the Commodity Supplemental Food Program, at $5.52 billion. That is far too high: the program [cost $384 million in fiscal year 2024](https://www.ers.usda.gov/topics/food-nutrition-assistance/food-assistance-data-collaborative-research-programs/charts/costs-and-participation). At these commits the model paid everyone it found eligible. policyengine-us has since added a take-up input ([#9260](https://github.com/PolicyEngine/policyengine-us/issues/9260), [#10842](https://github.com/PolicyEngine/policyengine-us/pull/10842)).
+- Under the End Child Poverty Act and the BOOST Act, the whole change in `household_benefits` is the Commodity Supplemental Food Program, at $5.52 billion. That is far too high: the program [cost $384 million in fiscal year 2024](https://www.ers.usda.gov/topics/food-nutrition-assistance/food-assistance-data-collaborative-research-programs/charts/costs-and-participation). At these commits the model paid everyone it found eligible ([#9260](https://github.com/PolicyEngine/policyengine-us/issues/9260)). policyengine-us has since added a take-up input ([#10842](https://github.com/PolicyEngine/policyengine-us/pull/10842)), but it defaults to true, so the total falls only once a dataset fills it in ([microcosm#1658](https://github.com/PolicyEngine/microcosm/issues/1658)).
 
-The folder also holds the comparison of the program lists, the made-up test households and the checks below, which break the reforms or the tests' inputs on purpose to see whether the PR's tests notice.
+The folder also holds the made-up test households (`households.md` and its two JSON files) and these checks. The `mutate` logs break the code or the reforms on purpose, to see whether the PR's tests notice.
 
 | Log | Commit tested | Result |
 |---|---|---|
+| `audit_copies.md` | `3386304d28` and `2949b76cd6` | what each reform's copy of the list leaves out |
 | `mutate_guard_original.txt` | `2949b76cd6`, with the older test file from `24b3d552fd` | 2 of 17 cases as expected |
 | `mutate_guard.txt` | `2949b76cd6` | 7 of 17: nine breaks missed, and one harmless control failed |
 | `mutate_guard_b5d74d31cc.txt` | `b5d74d31cc`, the next commit, which is in the merged PR | 17 of 17 |
@@ -99,9 +102,13 @@ The 2026 runs need their own two checkouts. The script doesn't check which commi
 ```bash
 git -C ../policyengine-us worktree add ../pe-us-before-2026 3386304d28
 git -C ../policyengine-us worktree add ../pe-us-after-2026 2949b76cd6
-rm runs/main-3386304d28/*_before.json runs/main-3386304d28/*_after.json
+for policy in tx_rebate end_child_poverty_act edaa_end_child_poverty_act boost_middle_class_tax_credit baseline; do
+  rm runs/main-3386304d28/${policy}_before.json runs/main-3386304d28/${policy}_after.json
+done
 MAIN_TREE=$(cd ../pe-us-before-2026 && pwd) AFTER_TREE=$(cd ../pe-us-after-2026 && pwd) scripts/run_2026.sh
 ```
+
+There are no steps here for the folder's other checks. Each script's docstring says how to call it.
 
 The flag and mutation checks on the PR head, and its YAML files on main:
 
